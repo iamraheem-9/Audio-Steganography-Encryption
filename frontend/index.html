@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Steganography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="applicationBackground" aria-hidden="true" muted playsinline loop preload="none"><source src="/assets/application_background.mp4" type="video/mp4"></video>
+<div id="backgroundShade" aria-hidden="true"></div>
+<div id="intro">
+  <video id="v1" src="/assets/audio_logo.mp4" playsinline preload="auto"></video>
+  <button id="start" hidden>Click to begin</button>
+  <button id="skip">Skip ›</button>
+</div>
+
+<main id="auth" class="auth-shell" hidden>
+  <section id="signIn" class="auth-card glass">
+    <div class="auth-mark"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 18v0M8 12v12M13 6v24M18 11v14M23 4v28M28 14v8M33 17v2"/></svg></div>
+    <p class="auth-eyebrow">AUDIO STEGANOGRAPHY</p><h1>Welcome back</h1><p class="auth-subtitle">Secure Audio Data Protection</p>
+    <form id="signInForm" novalidate>
+      <label for="loginIdentity">Username or email</label><input id="loginIdentity" name="identity" type="text" autocomplete="username" required maxlength="254">
+      <label for="loginPassword">Password</label><div class="auth-password"><input id="loginPassword" name="password" type="password" autocomplete="current-password" required><button class="btn" type="button" data-toggle-password="loginPassword">Show</button></div>
+      <p class="auth-forgot"><button type="button" class="link-button" data-auth-view="forgotPassword">Forgot Password?</button></p>
+      <p id="signInMessage" class="auth-message" aria-live="polite"></p><button class="btn solid wide" type="submit">Sign In</button>
+    </form>
+    <p class="auth-switch">New here? <button type="button" class="link-button" data-auth-view="signUp">Create Account</button></p>
+  </section>
+  <section id="signUp" class="auth-card glass" hidden>
+    <div class="auth-mark"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 18v0M8 12v12M13 6v24M18 11v14M23 4v28M28 14v8M33 17v2"/></svg></div>
+    <p class="auth-eyebrow">AUDIO STEGANOGRAPHY</p><h1>Create account</h1><p class="auth-subtitle">Your account is stored on this computer.</p>
+    <form id="signUpForm" novalidate>
+      <label for="registerName">Full name</label><input id="registerName" name="full_name" type="text" autocomplete="name" maxlength="120" required>
+      <label for="registerUsername">Username</label><input id="registerUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="32" required>
+      <label for="registerEmail">Email address</label><input id="registerEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="registerPassword">Password</label><div class="auth-password"><input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="256" required><button class="btn" type="button" data-toggle-password="registerPassword">Show</button></div>
+      <p class="mono auth-hint">Use at least 10 characters with a letter and a number.</p>
+      <label for="registerConfirm">Confirm password</label><div class="auth-password"><input id="registerConfirm" name="confirm_password" type="password" autocomplete="new-password" minlength="10" maxlength="256" required><button class="btn" type="button" data-toggle-password="registerConfirm">Show</button></div>
+      <p id="signUpMessage" class="auth-message" aria-live="polite"></p><button class="btn solid wide" type="submit">Create Account</button>
+    </form>
+    <p class="auth-switch">Already registered? <button type="button" class="link-button" data-auth-view="signIn">Sign In</button></p>
+  </section>
+  <section id="forgotPassword" class="auth-card glass" hidden>
+    <div class="auth-mark"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 4a14 14 0 1 0 14 14M18 11v8l5 3M25 4h7v7"/></svg></div>
+    <p class="auth-eyebrow">ACCOUNT RECOVERY</p><h1>Forgot Password?</h1><p class="auth-subtitle">Enter your registered email and saved offline recovery code.</p>
+    <form id="forgotPasswordForm" novalidate>
+      <label for="recoveryEmail">Registered email address</label><input id="recoveryEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="recoveryCode">Recovery code</label><input id="recoveryCode" name="recovery_code" type="text" autocomplete="off" spellcheck="false" required maxlength="128">
+      <label for="recoveryNewPassword">New password</label><div class="auth-password"><input id="recoveryNewPassword" name="new_password" type="password" autocomplete="new-password" minlength="10" maxlength="256" required><button class="btn" type="button" data-toggle-password="recoveryNewPassword">Show</button></div>
+      <p class="mono auth-hint">Use at least 10 characters with a letter and a number.</p>
+      <label for="recoveryConfirmPassword">Confirm new password</label><div class="auth-password"><input id="recoveryConfirmPassword" name="confirm_password" type="password" autocomplete="new-password" minlength="10" maxlength="256" required><button class="btn" type="button" data-toggle-password="recoveryConfirmPassword">Show</button></div>
+      <p id="recoveryMessage" class="auth-message" aria-live="polite"></p><button class="btn solid wide" type="submit">Reset Password</button>
+    </form>
+    <p class="auth-switch"><button type="button" class="link-button" data-auth-view="signIn">Back to Sign In</button></p>
+  </section>
+  <section id="recoveryCodeScreen" class="auth-card glass" hidden>
+    <div class="auth-mark"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 3 4 9v9c0 8 6 13 14 15 8-2 14-7 14-15V9L18 3Z M12 18l4 4 8-9"/></svg></div>
+    <p class="auth-eyebrow">SAVE THIS CODE SECURELY</p><h1 id="recoveryCodeHeading">Your recovery code</h1><p id="recoveryCodeMessage" class="auth-subtitle">Keep this code somewhere private. It is shown only once.</p>
+    <code id="oneTimeRecoveryCode" class="one-time-code"></code>
+    <button type="button" class="btn wide" id="copyRecoveryCode">Copy recovery code</button>
+    <button type="button" class="btn solid wide" id="recoveryCodeContinue">I saved it — Continue</button>
+  </section>
+</main>
+
+<div id="app" hidden>
+<header class="shell">
+  <a class="brand" href="#dashboard"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 13v0M7 9v8M11 4v18M15 8v10M19 2v22M23 11v4"/></svg><span>AUDIO&nbsp;STEGANOGRAPHY</span></a>
+  <nav><a href="#dashboard">Dashboard</a><a href="#encode">Encode</a><a href="#decode">Decode</a><a href="#quality">Audio Quality</a><a href="#security">Security</a><a href="#watermark">Watermark</a><a href="#batch">Batch</a><a href="#history">History</a><a href="#about">About</a><a href="#team">Team</a><a href="#settings">Settings</a></nav>
+  <div class="session-tools"><span id="signedInAs"></span><button type="button" class="btn" id="recoveryCodeButton">Recovery code</button><button type="button" class="btn" id="logoutButton">Logout</button></div>
+</header>
+
+<main>
+<section id="dashboard" class="page">
+  <div class="hero">
+    <span class="chip">SYSTEM STATUS <b id="status">CHECKING</b></span>
+    <h1>HIDE.<br>ENCRYPT.<br><em>RECOVER.</em></h1>
+    <p>Secure audio data hiding with measured signal quality, authenticated encryption, and password protected recovery.</p>
+    <div class="cta"><a class="btn solid" href="#encode">Hide data ↗</a><a class="btn" href="#decode">Extract data +</a></div>
+  </div>
+  <aside class="stats glass" id="stats"></aside>
+  <div class="grid four" id="usageStats"></div>
+  <div class="grid">
+    <article class="glass"><h3>Pipeline <small>ENCODE</small></h3>
+      <ol class="steps"><li>Build payload (text + files)</li><li>Compress with Zlib</li><li>Encrypt with Fernet or AES-256-GCM</li><li>Embed in keyed random LSB positions</li><li>Verify, then save lossless PCM audio</li></ol></article>
+    <article class="glass"><h3>Protection <small>SECURITY</small></h3>
+      <ul class="feat"><li>Fernet authenticated encryption</li><li>PBKDF2 key derivation with random salt</li><li>SHA-256 per text and file</li><li>Capacity check before writing</li><li>Older formats still readable</li></ul></article>
+    <article class="glass"><h3>Recent activity <small>THIS BROWSER</small></h3><ul class="feat" id="recent"><li>No activity yet.</li></ul></article>
+  </div>
+</section>
+
+<section id="history" class="page" hidden>
+  <div class="history-heading"><div><h2>Activity history</h2><p class="section-intro">Stored locally on this computer. Passwords, keys, and hidden message contents are never recorded.</p></div><div class="row"><button type="button" class="btn" id="historyRefresh">Refresh</button><a class="btn" href="/api/history/export">Export CSV</a><button type="button" class="btn" id="historyClear">Delete history</button></div></div>
+  <div class="glass">
+    <div class="history-filters"><input id="historySearch" type="search" placeholder="Search job ID, file, or operation"><select id="historyOperation" aria-label="Operation filter"><option value="all">All operations</option><option value="encode">Encode</option><option value="decode">Decode</option><option value="batch_encode">Batch encode</option><option value="batch_decode">Batch decode</option><option value="watermark">Watermark operations</option></select><select id="historyStatus" aria-label="Status filter"><option value="all">All statuses</option><option value="completed">Completed</option><option value="failed">Failed</option><option value="partial">Partially completed</option></select><input id="historyFrom" type="date" aria-label="Start date"><input id="historyTo" type="date" aria-label="End date"><select id="historySort" aria-label="Sort history"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="duration">Longest duration</option><option value="size">Largest files</option></select><button type="button" class="btn" id="historyReset">Reset filters</button></div>
+    <p id="historyLoadStatus" class="mono" aria-live="polite"></p>
+    <div class="table-scroll"><table><thead><tr><th>Job ID</th><th>Date</th><th>Operation</th><th>Input</th><th>Output</th><th>Encryption</th><th>Version</th><th>File size</th><th>Status</th><th>Duration</th><th>Details / report</th></tr></thead><tbody id="historyRows"><tr><td colspan="11" class="mono">Loading history…</td></tr></tbody></table></div>
+    <button type="button" class="btn wide" id="historyMore" hidden>Load more</button>
+  </div>
+  <article class="glass history-detail" id="historyDetail" hidden><div class="history-heading"><h3>Job details</h3><button type="button" class="btn" id="historyDetailClose">Close</button></div><div id="historyDetailBody"></div></article>
+</section>
+
+<section id="batch" class="page" hidden>
+  <h2>Batch processing</h2>
+  <p class="section-intro">Process up to 20 PCM WAV, FLAC, or AIFF files in sequence. A failure on one file is reported separately and does not stop the rest.</p>
+  <div class="two">
+    <form class="glass" id="batchForm">
+      <label for="batchOperation">Operation</label><select id="batchOperation"><option value="encode">Encode these cover audio files</option><option value="decode">Decode these encoded audio files</option></select>
+      <label for="batchCovers">Audio files (up to 20)</label><label class="drop"><input type="file" id="batchCovers" accept=".wav,.flac,.aif,.aiff,.mp3,audio/wav,audio/flac,audio/aiff,audio/mpeg" multiple hidden><span id="batchCoversName">Choose PCM WAV, FLAC, AIFF, or MP3 files</span></label>
+      <div id="batchSelection" class="batch-file-list mono" aria-live="polite">No audio files selected.</div>
+      <div id="batchPayload">
+        <label for="batchMessage">Secret message (optional)</label><textarea id="batchMessage" rows="3"></textarea>
+        <label for="batchFiles">Secret files (optional)</label><label class="drop small"><input type="file" id="batchFiles" multiple hidden><span id="batchFilesName">Choose files to hide</span></label>
+      </div>
+      <label for="batchPassword">Password</label><div class="row"><input id="batchPassword" type="password" autocomplete="new-password"><button type="button" class="btn" id="batchEye">Show</button></div>
+      <div class="password-strength" id="batchStrengthGroup" aria-live="polite"><div class="bar"><i id="batchStrengthBar"></i></div><span class="mono" id="batchStrengthText">Minimum 8 characters. Longer and unique is better.</span></div>
+      <div id="batchConfirmGroup"><label for="batchPasswordConfirm">Confirm password</label><div class="row"><input id="batchPasswordConfirm" type="password" autocomplete="new-password"><button type="button" class="btn" id="batchEyeConfirm">Show</button></div></div>
+      <label for="batchEncryption">Encryption</label><select id="batchEncryption"><option value="fernet">Fernet (legacy compatible)</option><option value="aes-256-gcm">AES-256-GCM (new format)</option></select>
+      <div class="row batch-actions"><button class="btn solid" id="batchGo">Start batch</button><button type="button" class="btn" id="batchCancel" disabled>Cancel after current file</button></div>
+      <div id="batchProgress" hidden><div class="bar"><i></i></div><p class="mono"></p></div>
+    </form>
+    <div class="glass"><h3>Batch results</h3><div id="batchLive" aria-live="polite"></div><div id="batchOut"><p class="mono">Per-file status and downloads appear here.</p></div></div>
+  </div>
+</section>
+
+<section id="security" class="page" hidden>
+  <h2>Security analyzer</h2>
+  <p class="section-intro">Inspect the embedded format header and sample statistics. Statistical analysis gives indicators, not proof that hidden data can or cannot be detected.</p>
+  <div class="two">
+    <form class="glass" id="securityForm">
+      <label for="securityEncoded">Encoded audio (WAV, FLAC, or AIFF)</label>
+      <label class="drop"><input type="file" id="securityEncoded" accept=".wav,.flac,.aif,.aiff,audio/wav,audio/flac,audio/aiff" hidden><span id="securityEncodedName">Choose encoded audio</span></label>
+      <label for="securityOriginal">Original cover (optional, for comparison)</label>
+      <label class="drop"><input type="file" id="securityOriginal" accept=".wav,.flac,.aif,.aiff,audio/wav,audio/flac,audio/aiff" hidden><span id="securityOriginalName">Choose original audio</span></label>
+      <button class="btn solid wide" id="securityGo">Analyze security</button>
+      <div id="securityOut"></div>
+    </form>
+    <div class="glass"><h3>Sample distribution <small>INDICATOR ONLY</small></h3><canvas id="securityChart" aria-label="Encoded sample value distribution"></canvas><p class="mono" id="lsbSummary">Choose encoded audio to inspect its sample and LSB statistics.</p></div>
+  </div>
+  <div id="securityMetrics" class="grid four" hidden></div>
+</section>
+
+<section id="watermark" class="page" hidden>
+  <h2>Digital audio watermarking</h2>
+  <p class="section-intro">Embed owner and project metadata in transform-domain audio coefficients. This independent watermark workflow does not store metadata in the confidential-message LSB payload.</p>
+  <div class="watermark-grid">
+    <form class="glass" id="watermarkEmbedForm">
+      <h3>Embed watermark</h3>
+      <label for="watermarkAudio">Source audio (PCM WAV, FLAC, or AIFF)</label>
+      <label class="drop"><input type="file" id="watermarkAudio" accept=".wav,.flac,.aif,.aiff,audio/wav,audio/flac,audio/aiff" hidden><span id="watermarkAudioName">Choose source audio</span></label>
+      <label for="watermarkOwner">Owner identification</label><input id="watermarkOwner" maxlength="96" required placeholder="Person or organization">
+      <label for="watermarkCopyright">Copyright information</label><input id="watermarkCopyright" maxlength="160" required placeholder="Copyright notice">
+      <label for="watermarkProject">Project ID</label><input id="watermarkProject" maxlength="96" required placeholder="Project identifier">
+      <p class="mono">Timestamp is generated by the backend when the watermark is embedded.</p>
+      <button class="btn solid wide" id="watermarkEmbedGo">Embed watermark</button>
+      <div id="watermarkEmbedProgress" hidden><div class="bar"><i></i></div><p class="mono"></p></div>
+      <div id="watermarkEmbedOut"></div>
+    </form>
+    <form class="glass" id="watermarkCheckForm">
+      <h3>Extract or verify</h3>
+      <label for="watermarkCheckAudio">Watermarked audio</label>
+      <label class="drop"><input type="file" id="watermarkCheckAudio" accept=".wav,.flac,.aif,.aiff,audio/wav,audio/flac,audio/aiff" hidden><span id="watermarkCheckAudioName">Choose audio to check</span></label>
+      <div class="watermark-actions"><button class="btn solid" type="button" id="watermarkExtractGo">Extract watermark</button><button class="btn" type="button" id="watermarkVerifyGo">Verify watermark</button></div>
+      <div id="watermarkCheckProgress" hidden><div class="bar"><i></i></div><p class="mono"></p></div>
+      <div id="watermarkCheckOut" aria-live="polite"></div>
+    </form>
+  </div>
+  <p class="mono watermark-note">Verification checks the supported marker, metadata structure, and CRC32 integrity checksum. It detects accidental corruption; it does not authenticate the owner, establish legal ownership, or prevent forgery.</p>
+</section>
+
+<section id="quality" class="page" hidden>
+  <h2>Audio quality analysis</h2>
+  <p class="section-intro">Compare matching PCM WAV, FLAC, or AIFF files. The comparison uses decoded integer samples and reports signal changes; high PSNR does not prove that hidden data is undetectable.</p>
+  <div class="two">
+    <form class="glass" id="qualityForm">
+      <label for="qualityOriginal">Original cover audio</label>
+      <label class="drop"><input type="file" id="qualityOriginal" accept=".wav,.flac,.aif,.aiff,audio/wav,audio/flac,audio/aiff" hidden><span id="qualityOriginalName">Choose original audio</span></label>
+      <label for="qualityEncoded">Encoded audio</label>
+      <label class="drop"><input type="file" id="qualityEncoded" accept=".wav,.flac,.aif,.aiff,audio/wav,audio/flac,audio/aiff" hidden><span id="qualityEncodedName">Choose encoded audio</span></label>
+      <button class="btn solid wide" id="qualityGo">Compare audio</button>
+      <div id="qualityProg" hidden><div class="bar"><i></i></div><p class="mono"></p></div>
+      <div id="qualityOut"></div>
+    </form>
+    <div class="glass">
+      <h3>Playback comparison</h3>
+      <label for="originalPlayer">Original</label><audio id="originalPlayer" controls preload="metadata"></audio>
+      <label for="encodedPlayer">Encoded</label><audio id="encodedPlayer" controls preload="metadata"></audio>
+      <p class="mono">Playback is local to this desktop window.</p>
+    </div>
+  </div>
+  <div id="qualityResults" class="quality-results" hidden>
+    <div class="grid four" id="qualityMetrics"></div>
+    <article class="glass waveform-card"><h3>Waveform comparison <small>ORIGINAL / ENCODED</small></h3><canvas id="waveform" aria-label="Original and encoded audio waveform comparison"></canvas></article>
+  </div>
+</section>
+
+<section id="encode" class="page" hidden>
+  <h2>Hide data</h2>
+  <div class="two">
+    <form class="glass" id="encForm">
+      <label>Cover audio (PCM WAV, FLAC, AIFF, or MP3)</label>
+      <label class="drop" id="encDrop"><input type="file" id="encWav" accept=".wav,.flac,.aif,.aiff,.mp3,audio/wav,audio/flac,audio/aiff,audio/mpeg" hidden><span id="encWavName">Drop a WAV, FLAC, AIFF, or MP3 file or click to browse</span></label>
+      <p id="encAudioStatus" class="mono audio-format-status" aria-live="polite" hidden></p>
+      <label for="msg">Secret message</label><textarea id="msg" rows="4"></textarea>
+      <label>Secret files (optional)</label>
+      <label class="drop small"><input type="file" id="encFiles" multiple hidden><span id="encFilesName">Choose one or more files</span></label>
+      <label for="pw">Password (8+ characters)</label>
+      <div class="row"><input id="pw" type="password" autocomplete="new-password"><button type="button" class="btn" id="gen">Generate</button><button type="button" class="btn" id="eye">Show</button></div>
+      <div class="password-strength" aria-live="polite"><div class="bar"><i id="pwStrengthBar"></i></div><span class="mono" id="pwStrengthText">Minimum 8 characters. Longer and unique is better.</span></div>
+      <label for="pwConfirm">Confirm password</label><div class="row"><input id="pwConfirm" type="password" autocomplete="new-password"><button type="button" class="btn" id="eyeConfirm">Show</button></div>
+      <label for="encEncryption">Encryption</label><select id="encEncryption"><option value="fernet">Fernet (legacy compatible)</option><option value="aes-256-gcm">AES-256-GCM (new format)</option></select>
+      <label class="chk"><input type="checkbox" id="mailOn"> Also send the encoded audio by Gmail</label>
+      <div id="mailBox" hidden>
+        <label for="mTo">Recipient email</label><input id="mTo" type="text" autocomplete="off">
+        <label for="mFrom">Your Gmail</label><input id="mFrom" type="text" autocomplete="off">
+        <label for="mPw">Gmail app password</label><input id="mPw" type="password" autocomplete="off">
+        <p class="mono">Use a 16-character App Password, not your login password. It is used once to send and is never stored.</p>
+        <label for="mSub">Email subject</label><input id="mSub" type="text" value="Encoded audio file">
+        <label for="mBody">Email body</label><textarea id="mBody" rows="4">A secret message or file has been hidden inside the attached audio file.
+
+Decode Password: {password}
+
+Use the Audio Steganography app to decode it.</textarea>
+        <p class="mono">Password sharing is off by default. Share it through a separate channel; enabling the setting below sends it in this same email.</p>
+      </div>
+      <button class="btn solid wide" id="encGo" disabled>Encrypt and hide</button>
+    </form>
+    <div class="glass" id="encSide">
+      <h3>Capacity</h3>
+      <div id="cap" class="mono">Choose a supported lossless audio file to see its capacity.</div>
+      <div class="gauge"><i id="gaugeFill"></i></div>
+      <div id="encProg" hidden><div class="bar"><i></i></div><p class="mono"></p></div>
+      <div id="encOut"></div>
+    </div>
+  </div>
+</section>
+
+<section id="decode" class="page" hidden>
+  <h2>Extract data</h2>
+  <div class="two">
+    <form class="glass" id="decForm">
+      <label>Encoded audio (PCM WAV, FLAC, or AIFF)</label>
+      <label class="drop" id="decDrop"><input type="file" id="decWav" accept=".wav,.flac,.aif,.aiff,audio/wav,audio/flac,audio/aiff" hidden><span id="decWavName">Drop the encoded audio file or click to browse</span></label>
+      <label for="pw2">Password</label>
+      <div class="row"><input id="pw2" type="password" autocomplete="current-password"><button type="button" class="btn" id="eye2">Show</button></div>
+      <p class="mono">The app identifies the payload version and encryption algorithm automatically. Incorrect passwords and modified authenticated payloads are rejected.</p>
+      <button class="btn solid wide" id="decGo">Decrypt and extract</button>
+    </form>
+    <div class="glass">
+      <h3>Result</h3>
+      <div id="decProg" hidden><div class="bar"><i></i></div><p class="mono"></p></div>
+      <div id="decOut"><p class="mono">Extracted text and files appear here.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="settings" class="page" hidden>
+  <h2>Settings</h2>
+  <form class="glass" id="setForm" style="max-width:560px">
+    <label for="sComp">Compression level</label><select id="sComp"></select>
+    <label for="sLen">Generated password length</label><select id="sLen"></select>
+    <label for="sTime">SMTP timeout (seconds)</label><select id="sTime"></select>
+    <label class="chk"><input type="checkbox" id="sVer"> Verify encoded payload</label>
+    <label class="chk"><input type="checkbox" id="sInc"> Include password in Gmail (not recommended)</label>
+    <p class="mono">Saved in this browser only. Output files are downloaded, so no output folders are needed.</p>
+    <div class="row"><button type="button" class="btn" id="sReset">Restore defaults</button><button type="button" class="btn solid" id="sSave">Save</button></div>
+  </form>
+</section>
+
+<section id="about" class="page" hidden>
+  <h2>About the project</h2>
+  <div class="grid">
+    <article class="glass"><h3>What it does</h3><p>Audio Steganography hides confidential text and multiple files inside PCM WAV, FLAC, or AIFF audio. Audio is stored losslessly; only the correct password recovers the data.</p><h3>Objectives</h3><ul class="feat"><li>Hide data so it is not easily noticed</li><li>Protect it with a password</li><li>Detect any corruption on recovery</li></ul></article>
+    <article class="glass"><h3>How LSB works</h3><p>Every audio sample is a number. Changing its least significant bit shifts the value by one step, far too small to hear. Each hidden bit is stored in one such bit. Positions are chosen by a keyed permutation derived from your password, so the data is scattered, not stored in order.</p></article>
+    <article class="glass"><h3>Security</h3><p>The payload is compressed with Zlib, then encrypted with Fernet or AES-256-GCM. Keys come from PBKDF2-HMAC-SHA256 with a random salt. SHA-256 hashes confirm recovered text and files. Older Fernet formats remain readable.</p></article>
+    <article class="glass"><h3>Technologies</h3><ul class="feat"><li>Python, FastAPI (processing and API)</li><li>NumPy (fast LSB operations)</li><li>cryptography: Fernet, PBKDF2</li><li>Zlib and SHA-256</li><li>HTML, CSS and JavaScript (interface)</li></ul></article>
+  </div>
+</section>
+
+<section id="team" class="page" hidden>
+  <h2>Project team</h2>
+  <div class="grid four">
+    <article class="glass member"><span>SG</span><h3>Shaik Ghan Saida</h3></article>
+    <article class="glass member"><span>SA</span><h3>Shaik Abdul Raheem</h3></article>
+    <article class="glass member"><span>SM</span><h3>Shaik Mahbhu Subhani</h3></article>
+    <article class="glass member"><span>SM</span><h3>Shaik Mohammad Saleem</h3></article>
+  </div>
+  <p class="mono center">Audio Steganography Using Encryption · Final year project</p>
+</section>
+</main>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
+
+
+
